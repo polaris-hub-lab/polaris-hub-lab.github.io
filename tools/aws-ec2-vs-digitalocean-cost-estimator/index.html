@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AWS EC2 vs DigitalOcean Cloud Cost Estimator</title>
+  <meta name="description" content="Compare AWS EC2 and DigitalOcean Droplet pricing instantly. Factor in vCPU, RAM, storage, and bandwidth to avoid surprise cloud infrastructure bills." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://polaris-hub-lab.github.io/tools/aws-ec2-vs-digitalocean-cost-estimator/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AWS EC2 vs DigitalOcean Cloud Cost Estimator", "description": "Compare AWS EC2 and DigitalOcean Droplet pricing instantly. Factor in vCPU, RAM, storage, and bandwidth to avoid surprise cloud infrastructure bills.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <style>
+    :root {
+      --bg: #0b1020; --surface: #131b2e; --surface2: #1b2640; --border: #263554;
+      --text: #edf2ff; --muted: #9aa8c7; --accent: #4f8cff; --good: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #172342 0%, var(--bg) 60%);
+      color: var(--text); line-height: 1.6;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 18px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .brand { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 0.3px; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-link:hover { color: var(--text); }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(79,140,255,0.16); color: #8ab4ff; border: 1px solid rgba(79,140,255,0.35);
+    }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 12px 0 10px; }
+    .sub { color: var(--muted); font-size: 1.02rem; margin: 0 0 24px; max-width: 720px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 24px; box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 15px; width: 100%;
+    }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-top: 20px;
+    }
+    .metric-card {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .metric-card.highlight { border-color: rgba(45,212,191,0.5); background: rgba(45,212,191,0.08); }
+    .metric-label { font-size: 12px; color: var(--muted); }
+    .metric-val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .metric-val.accent { color: #8ab4ff; }
+    .metric-val.good { color: var(--good); }
+    .metric-sub { font-size: 12px; color: var(--good); margin-top: 2px; }
+    .bar-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+    .bar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .bar-fill.muted { background: #64748b; }
+    .bar-fill.primary { background: linear-gradient(90deg, var(--accent), var(--good)); }
+    .offer-box {
+      background: linear-gradient(135deg, rgba(79,140,255,0.14), rgba(45,212,191,0.08));
+      border: 1px solid rgba(79,140,255,0.45); border-radius: 16px; padding: 22px; margin-bottom: 24px;
+    }
+    .offer-box h2 { margin: 0 0 10px; font-size: 1.25rem; }
+    .offer-box ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+    .cta-btn {
+      display: inline-block; background: linear-gradient(90deg, #3b82f6, #14b8a6); color: #05101f;
+      font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; margin-bottom: 10px;
+    }
+    .faq-item summary { cursor: pointer; font-weight: 600; }
+    .faq-item p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+    footer {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+  </style>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;e1ec9e1f7489436b8d635403aba43a89&quot;}"></script>
+</head>
+<body data-polaris-slug="aws-ec2-vs-digitalocean-cost-estimator" data-polaris-version="1">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../../">Polaris Hub Lab</a>
+      <a class="nav-link" href="../../">← All Free Tools</a>
+    </header>
+    <main>
+      <span class="badge">Cloud Cost Calculator</span>
+      <h1>Stop Guessing Your Monthly Cloud Bill</h1>
+      <p class="sub">Compare AWS EC2 versus DigitalOcean Droplet pricing side-by-side. Factor in baseline instance costs, storage volumes, and bandwidth to see where your money goes.</p>
+      <section class="panel" id="tool-app" data-polaris-track="tool_use">
+        <div class="cloud-calculator"><div class="preset-row"><button type="button" class="preset-btn" data-cpu="2" data-ram="4" data-storage="80" data-transfer="1000">Starter App (2 vCPU / 4GB)</button><button type="button" class="preset-btn" data-cpu="4" data-ram="16" data-storage="160" data-transfer="4000">Production (4 vCPU / 16GB)</button><button type="button" class="preset-btn" data-cpu="8" data-ram="32" data-storage="320" data-transfer="10000">High Traffic (8 vCPU / 32GB)</button></div><div class="inputs-grid"><div class="field"><label for="calc-cpu">vCPU Cores</label><input type="number" id="calc-cpu" value="2" min="1" max="64" /></div><div class="field"><label for="calc-ram">RAM (GB)</label><input type="number" id="calc-ram" value="4" min="1" max="256" /></div><div class="field"><label for="calc-storage">SSD Storage (GB)</label><input type="number" id="calc-storage" value="80" min="10" max="5000" /></div><div class="field"><label for="calc-transfer">Outbound Transfer (GB)</label><input type="number" id="calc-transfer" value="1000" min="0" max="100000" /></div></div><div class="results-grid"><div class="metric-card"><div class="metric-label">Estimated DigitalOcean Cost</div><div id="res-do-total" class="metric-val good">$48.00 /mo</div><div class="metric-sub" id="res-do-breakdown">Includes free bandwidth allowance & simple storage.</div></div><div class="metric-card highlight"><div class="metric-label">Estimated AWS EC2 Cost</div><div id="res-aws-total" class="metric-val accent">$74.50 /mo</div><div class="metric-sub" id="res-aws-breakdown">Includes EBS gp3 storage and EC2 data transfer fees.</div></div></div></div>
+      </section>
+      <section class="offer-box">
+        <h2>Why Developers Choose DigitalOcean Over AWS for Predictable Growth</h2>
+        <ul>
+          <li>Transparent pricing with generous outbound data transfer allocations included on every Droplet.</li>
+          <li>No complex calculator needed just to figure out your baseline EBS storage and IOPS fees.</li>
+          <li>Spin up fully managed databases, Kubernetes clusters, and app platforms in seconds without surprise enterprise bills.</li>
+        </ul>
+        <a class="cta-btn" data-polaris-offer="digitalocean" href="https://polaris-go.zhangshen181.workers.dev/go/aws-ec2-vs-digitalocean-cost-estimator?offer=digitalocean&amp;v=1&amp;dest=https%3A%2F%2Fwww.digitalocean.com%2F" target="_blank" rel="sponsored noopener noreferrer">Claim Your DigitalOcean Credit</a>
+      </section>
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>Why is AWS EC2 often harder to budget for?</summary>
+          <p>AWS separates compute (EC2), storage (EBS), and network egress into distinct billing meters. Small configuration oversights like provisioned IOPS, NAT gateways, or cross-AZ traffic can trigger unexpected spikes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How accurate is this cost calculator?</summary>
+          <p>This calculator uses generalized hourly equivalent baseline estimates for standard general-purpose Linux instances, standard SSD storage, and standard bandwidth overage tiers. Always verify exact specs against official provider pricing pages.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I migrate easily between AWS and DigitalOcean?</summary>
+          <p>Yes. Both platforms run standard Linux distributions (Ubuntu, Debian, CentOS, Rocky Linux). You can easily migrate applications using standard containerization (Docker) or database dumps.</p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <p><strong>Affiliate Disclosure:</strong> Some outbound links on this page (such as DigitalOcean) are affiliate or partner links. If you sign up through them, we may earn a commission at no extra cost to you. Always verify latest plans and pricing on the official vendor website.</p>
+      <p>Polaris Hub Lab · Tool version v1 · 100% browser-based calculations.</p>
+    </footer>
+  </div>
+  <script>(function() {
+  var base = "https://polaris-go.zhangshen181.workers.dev";
+  var slug = "aws-ec2-vs-digitalocean-cost-estimator";
+  var ver = 1;
+  window.__polarisTrack = function(ev) {
+    if (!base) return;
+    try {
+      var url = base + '/ev?slug=' + encodeURIComponent(slug) + '&v=' + ver + '&e=' + encodeURIComponent(ev);
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url);
+      } else {
+        fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function() {});
+      }
+    } catch (_) {}
+  };
+  window.__polarisTrack('pv');
+})();</script>
+  <script>(function() { var hasTracked = false; function trackOnce() { if (!hasTracked) { hasTracked = true; if (typeof window.__polarisTrack === 'function') { window.__polarisTrack('tool_use'); } } } var cpuInput = document.getElementById('calc-cpu'); var ramInput = document.getElementById('calc-ram'); var storageInput = document.getElementById('calc-storage'); var transferInput = document.getElementById('calc-transfer'); var resDoTotal = document.getElementById('res-do-total'); var resAwsTotal = document.getElementById('res-aws-total'); var resDoBreakdown = document.getElementById('res-do-breakdown'); var resAwsBreakdown = document.getElementById('res-aws-breakdown'); var presetBtns = document.querySelectorAll('.preset-btn'); function compute() { var cpu = parseFloat(cpuInput.value) || 1; var ram = parseFloat(ramInput.value) || 1; var storage = parseFloat(storageInput.value) || 10; var transfer = parseFloat(transferInput.value) || 0; var doCompute = (cpu * 8) + (ram * 3); var doStorageExtra = Math.max(0, storage - (cpu * 25)) * 0.10; var doTransferExtra = Math.max(0, transfer - (cpu * 1000)) * 0.01; var doTotal = Math.max(12, doCompute + doStorageExtra + doTransferExtra); var awsCompute = (cpu * 9.5) + (ram * 3.5); var awsStorage = storage * 0.08; var awsTransferExtra = Math.max(0, transfer - 100) * 0.09; var awsTotal = awsCompute + awsStorage + awsTransferExtra; resDoTotal.textContent = '$' + doTotal.toFixed(2) + ' /mo'; resAwsTotal.textContent = '$' + awsTotal.toFixed(2) + ' /mo'; resDoBreakdown.textContent = 'Droplet base + minimal overage fees.'; resAwsBreakdown.textContent = 'EC2 instance + EBS volume + data transfer.'; } var inputs = [cpuInput, ramInput, storageInput, transferInput]; for (var i = 0; i < inputs.length; i++) { inputs[i].addEventListener('input', function() { trackOnce(); compute(); }); } for (var j = 0; j < presetBtns.length; j++) { presetBtns[j].addEventListener('click', function() { trackOnce(); cpuInput.value = this.getAttribute('data-cpu'); ramInput.value = this.getAttribute('data-ram'); storageInput.value = this.getAttribute('data-storage'); transferInput.value = this.getAttribute('data-transfer'); compute(); }); } compute(); })();</script>
+</body>
+</html>

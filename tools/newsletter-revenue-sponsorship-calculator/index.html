@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Newsletter Revenue &amp; Sponsorship Calculator | Estimate Ad Earnings &amp; Costs</title>
+  <meta name="description" content="Calculate your newsletter sponsorship revenue, profit margins, and ad CPM potential instantly. Compare free vs paid mailing infrastructure for your audience size." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://polaris-hub-lab.github.io/tools/newsletter-revenue-sponsorship-calculator/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Newsletter Revenue & Sponsorship Calculator | Estimate Ad Earnings & Costs", "description": "Calculate your newsletter sponsorship revenue, profit margins, and ad CPM potential instantly. Compare free vs paid mailing infrastructure for your audience size.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <style>
+    :root {
+      --bg: #0b1020; --surface: #131b2e; --surface2: #1b2640; --border: #263554;
+      --text: #edf2ff; --muted: #9aa8c7; --accent: #4f8cff; --good: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #172342 0%, var(--bg) 60%);
+      color: var(--text); line-height: 1.6;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 18px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .brand { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 0.3px; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-link:hover { color: var(--text); }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(79,140,255,0.16); color: #8ab4ff; border: 1px solid rgba(79,140,255,0.35);
+    }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 12px 0 10px; }
+    .sub { color: var(--muted); font-size: 1.02rem; margin: 0 0 24px; max-width: 720px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 24px; box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 15px; width: 100%;
+    }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-top: 20px;
+    }
+    .metric-card {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .metric-card.highlight { border-color: rgba(45,212,191,0.5); background: rgba(45,212,191,0.08); }
+    .metric-label { font-size: 12px; color: var(--muted); }
+    .metric-val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .metric-val.accent { color: #8ab4ff; }
+    .metric-val.good { color: var(--good); }
+    .metric-sub { font-size: 12px; color: var(--good); margin-top: 2px; }
+    .bar-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+    .bar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .bar-fill.muted { background: #64748b; }
+    .bar-fill.primary { background: linear-gradient(90deg, var(--accent), var(--good)); }
+    .offer-box {
+      background: linear-gradient(135deg, rgba(79,140,255,0.14), rgba(45,212,191,0.08));
+      border: 1px solid rgba(79,140,255,0.45); border-radius: 16px; padding: 22px; margin-bottom: 24px;
+    }
+    .offer-box h2 { margin: 0 0 10px; font-size: 1.25rem; }
+    .offer-box ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+    .cta-btn {
+      display: inline-block; background: linear-gradient(90deg, #3b82f6, #14b8a6); color: #05101f;
+      font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; margin-bottom: 10px;
+    }
+    .faq-item summary { cursor: pointer; font-weight: 600; }
+    .faq-item p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+    footer {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+  </style>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;e1ec9e1f7489436b8d635403aba43a89&quot;}"></script>
+</head>
+<body data-polaris-slug="newsletter-revenue-sponsorship-calculator" data-polaris-version="1">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../../">Polaris Hub Lab</a>
+      <a class="nav-link" href="../../">← All Free Tools</a>
+    </header>
+    <main>
+      <span class="badge">Free Creator Financial Tool</span>
+      <h1>Stop Guessing Your Newsletter Sponsorship Rates</h1>
+      <p class="sub">Model your subscriber growth, monthly ad revenue, and mailing tool expenses in seconds to maximize your publishing profit.</p>
+      <section class="panel" id="tool-app" data-polaris-track="tool_use">
+        <div class="preset-row"><button type="button" class="preset-btn" data-subscribers="2500" data-openrate="45" data-cpm="30" data-frequency="4" data-cost="49">Starter (2.5k)</button><button type="button" class="preset-btn" data-subscribers="15000" data-openrate="40" data-cpm="45" data-frequency="4" data-cost="99">Growth (15k)</button><button type="button" class="preset-btn" data-subscribers="50000" data-openrate="38" data-cpm="60" data-frequency="8" data-cost="299">Pro (50k)</button></div><div class="inputs-grid"><div class="field"><label for="subscribers">Total Active Subscribers</label><input type="number" id="subscribers" value="10000" min="100" step="100"></div><div class="field"><label for="openRate">Average Open Rate (%)</label><input type="number" id="openRate" value="42" min="5" max="100" step="1"></div><div class="field"><label for="cpm">Sponsorship CPM ($)</label><input type="number" id="cpm" value="40" min="5" max="500" step="1"></div><div class="field"><label for="frequency">Sponsored Editions / Month</label><input type="number" id="frequency" value="4" min="0" max="30" step="1"></div><div class="field"><label for="platformCost">Monthly Platform / ESP Cost ($)</label><input type="number" id="platformCost" value="79" min="0" max="5000" step="1"></div></div><div class="results-grid"><div class="metric-card"><div class="metric-label">Total Monthly Impressions</div><div class="metric-val" id="metricImpressions">0</div></div><div class="metric-card"><div class="metric-label">Est. Monthly Ad Revenue</div><div class="metric-val good" id="metricRevenue">$0</div></div><div class="metric-card"><div class="metric-label">Net Monthly Profit</div><div class="metric-val accent" id="metricProfit">$0</div></div><div class="metric-card highlight"><div class="metric-label">Est. Annual Run-Rate</div><div class="metric-val" id="metricAnnual">$0</div></div></div>
+      </section>
+      <section class="offer-box">
+        <h2>Looking to scale your newsletter monetization and eliminate platform transaction fees?</h2>
+        <ul>
+          <li>Scale faster with built-in recommendation engines and referral widgets.</li>
+          <li>Monetize directly through zero-fee paid subscriptions and a robust internal ad network.</li>
+          <li>Enjoy reliable deliverability and clean analytics tailored for modern publication growth.</li>
+        </ul>
+        <a class="cta-btn" data-polaris-offer="beehiiv" href="https://polaris-go.zhangshen181.workers.dev/go/newsletter-revenue-sponsorship-calculator?offer=beehiiv&amp;v=1&amp;dest=https%3A%2F%2Fwww.beehiiv.com%2F" target="_blank" rel="sponsored noopener noreferrer">Explore beehiiv Growth Platform</a>
+      </section>
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>What is a newsletter sponsorship CPM and how is it calculated?</summary>
+          <p>CPM stands for Cost Per Mille (thousand). In newsletter sponsorships, it represents how much an advertiser pays you per 1,000 email opens. For instance, a $40 CPM on 5,000 opens per edition yields $200 for a single sponsored placement.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I justify higher CPM rates to potential sponsors?</summary>
+          <p>Advertisers pay premium rates for high open rates, niche target demographics, and proven click-through engagement. Providing a clean media kit with verified audience data helps you command higher CPMs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I upgrade my newsletter software platform?</summary>
+          <p>Consider upgrading to a dedicated newsletter suite like beehiiv when your manual administrative overhead slows down your writing, or when you want access to built-in ad networks and referral programs to compound subscriber acquisition.</p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <p><strong>Affiliate Disclosure:</strong> Some outbound links on this page (such as beehiiv) are affiliate or partner links. If you sign up through them, we may earn a commission at no extra cost to you. Always verify latest plans and pricing on the official vendor website.</p>
+      <p>Polaris Hub Lab · Tool version v1 · 100% browser-based calculations.</p>
+    </footer>
+  </div>
+  <script>(function() {
+  var base = "https://polaris-go.zhangshen181.workers.dev";
+  var slug = "newsletter-revenue-sponsorship-calculator";
+  var ver = 1;
+  window.__polarisTrack = function(ev) {
+    if (!base) return;
+    try {
+      var url = base + '/ev?slug=' + encodeURIComponent(slug) + '&v=' + ver + '&e=' + encodeURIComponent(ev);
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url);
+      } else {
+        fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function() {});
+      }
+    } catch (_) {}
+  };
+  window.__polarisTrack('pv');
+})();</script>
+  <script>(function() {var hasTracked = false;function trackOnce() {if (!hasTracked && typeof window.__polarisTrack === 'function') {hasTracked = true;window.__polarisTrack('tool_use');}}var subInput = document.getElementById('subscribers');var openInput = document.getElementById('openRate');var cpmInput = document.getElementById('cpm');var freqInput = document.getElementById('frequency');var costInput = document.getElementById('platformCost');function calculate() {var subs = parseFloat(subInput.value) || 0;var openRate = (parseFloat(openInput.value) || 0) / 100;var cpm = parseFloat(cpmInput.value) || 0;var freq = parseFloat(freqInput.value) || 0;var cost = parseFloat(costInput.value) || 0;var impressions = Math.round(subs * openRate * freq);var monthlyRev = (impressions / 1000) * cpm;var monthlyProfit = monthlyRev - cost;var annualRev = monthlyProfit * 12;document.getElementById('metricImpressions').textContent = impressions.toLocaleString();document.getElementById('metricRevenue').textContent = '$' + Math.round(monthlyRev).toLocaleString();document.getElementById('metricProfit').textContent = '$' + Math.round(monthlyProfit).toLocaleString();document.getElementById('metricAnnual').textContent = '$' + Math.round(annualRev).toLocaleString();}var inputs = [subInput, openInput, cpmInput, freqInput, costInput];inputs.forEach(function(input) {input.addEventListener('input', function() {trackOnce();calculate();});input.addEventListener('change', function() {trackOnce();calculate();});});var presetBtns = document.querySelectorAll('.preset-btn');for (var i = 0; i < presetBtns.length; i++) {presetBtns[i].addEventListener('click', function() {trackOnce();subInput.value = this.getAttribute('data-subscribers');openInput.value = this.getAttribute('data-openrate');cpmInput.value = this.getAttribute('data-cpm');freqInput.value = this.getAttribute('data-frequency');costInput.value = this.getAttribute('data-cost');calculate();});}calculate();})();</script>
+</body>
+</html>
