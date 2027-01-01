@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenAI vs Claude Token Cost Calculator</title>
+  <meta name="description" content="Compare monthly API expenses between OpenAI and Anthropic Claude models instantly with our interactive token cost calculator." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://polaris-hub-lab.github.io/tools/openai-vs-claude-token-cost-calculator/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OpenAI vs Claude Token Cost Calculator", "description": "Compare monthly API expenses between OpenAI and Anthropic Claude models instantly with our interactive token cost calculator.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <style>
+    :root {
+      --bg: #0b1020; --surface: #131b2e; --surface2: #1b2640; --border: #263554;
+      --text: #edf2ff; --muted: #9aa8c7; --accent: #4f8cff; --good: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #172342 0%, var(--bg) 60%);
+      color: var(--text); line-height: 1.6;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 18px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .brand { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 0.3px; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-link:hover { color: var(--text); }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(79,140,255,0.16); color: #8ab4ff; border: 1px solid rgba(79,140,255,0.35);
+    }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 12px 0 10px; }
+    .sub { color: var(--muted); font-size: 1.02rem; margin: 0 0 24px; max-width: 720px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 24px; box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 15px; width: 100%;
+    }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-top: 20px;
+    }
+    .metric-card {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .metric-card.highlight { border-color: rgba(45,212,191,0.5); background: rgba(45,212,191,0.08); }
+    .metric-label { font-size: 12px; color: var(--muted); }
+    .metric-val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .metric-val.accent { color: #8ab4ff; }
+    .metric-val.good { color: var(--good); }
+    .metric-sub { font-size: 12px; color: var(--good); margin-top: 2px; }
+    .bar-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+    .bar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .bar-fill.muted { background: #64748b; }
+    .bar-fill.primary { background: linear-gradient(90deg, var(--accent), var(--good)); }
+    .offer-box {
+      background: linear-gradient(135deg, rgba(79,140,255,0.14), rgba(45,212,191,0.08));
+      border: 1px solid rgba(79,140,255,0.45); border-radius: 16px; padding: 22px; margin-bottom: 24px;
+    }
+    .offer-box h2 { margin: 0 0 10px; font-size: 1.25rem; }
+    .offer-box ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+    .cta-btn {
+      display: inline-block; background: linear-gradient(90deg, #3b82f6, #14b8a6); color: #05101f;
+      font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; margin-bottom: 10px;
+    }
+    .faq-item summary { cursor: pointer; font-weight: 600; }
+    .faq-item p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+    .related-section { margin-top: 28px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .related-card {
+      display: block; text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .related-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .related-card span { font-size: 12px; color: var(--good); }
+    footer {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+  </style>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;e1ec9e1f7489436b8d635403aba43a89&quot;}"></script>
+</head>
+<body data-polaris-slug="openai-vs-claude-token-cost-calculator" data-polaris-version="1">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../../">Polaris Hub Lab</a>
+      <a class="nav-link" href="../../">← All Free Tools</a>
+    </header>
+    <main>
+      <span class="badge">Cost Estimation Tool</span>
+      <h1>Calculate &amp; Compare LLM API Costs Instantly</h1>
+      <p class="sub">Estimate your monthly spending across GPT-4o, Claude 3.5 Sonnet, and other popular models based on your exact prompt and completion volume.</p>
+      <section class="panel" id="tool-app" data-polaris-track="tool_use">
+        <div class="tool-wrapper"><div class="preset-row"><button type="button" class="preset-btn" data-prompts="100000" data-completions="50000">Low Volume (150k)</button><button type="button" class="preset-btn" data-prompts="1000000" data-completions="500000">Medium (1.5M)</button><button type="button" class="preset-btn" data-prompts="10000000" data-completions="5000000">High Volume (15M)</button></div><div class="inputs-grid"><div class="field"><label for="promptTokens">Monthly Prompt Tokens</label><input type="number" id="promptTokens" value="1000000" min="0" step="10000" /></div><div class="field"><label for="completionTokens">Monthly Completion Tokens</label><input type="number" id="completionTokens" value="500000" min="0" step="10000" /></div><div class="field"><label for="modelPair">Primary Comparison Tier</label><select id="modelPair"><option value="flagship">Flagship (GPT-4o vs Sonnet)</option><option value="budget">Budget (GPT-4o-mini vs Haiku)</option></select></div></div><div class="results-grid"><div class="metric-card highlight"><div class="metric-label" id="model1Name">OpenAI GPT-4o</div><div class="metric-val accent" id="model1Cost">$7.50</div></div><div class="metric-card highlight"><div class="metric-label" id="model2Name">Claude 3.5 Sonnet</div><div class="metric-val good" id="model2Cost">$18.00</div></div><div class="metric-card"><div class="metric-label">Estimated Savings / Diff</div><div class="metric-val" id="costDiff">$10.50</div></div></div></div>
+      </section>
+      <section class="offer-box">
+        <h2>Need reliable backend infrastructure to scale your LLM app?</h2>
+        <ul>
+          <li>Deploy your AI web applications, vector databases, and background queue workers instantly with Railway.</li>
+          <li>Pay strictly for the resources you consume with transparent, predictable developer usage billing.</li>
+          <li>Skip complex DevOps configurations and focus entirely on building great user experiences.</li>
+        </ul>
+        <a class="cta-btn" data-polaris-offer="supabase_alt_railway" href="https://polaris-go.zhangshen181.workers.dev/go/openai-vs-claude-token-cost-calculator?offer=supabase_alt_railway&amp;v=1&amp;dest=https%3A%2F%2Frailway.app%2F" target="_blank" rel="sponsored noopener noreferrer">Deploy on Railway</a>
+      </section>
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>How are API token costs calculated?</summary>
+          <p>API costs are calculated based on the number of tokens processed in your prompts (input) versus your model completions (output). Providers charge separate per-million-token rates for input and output.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are these model prices guaranteed?</summary>
+          <p>Pricing can fluctuate as AI providers regularly update their rates. Always verify exact, current pricing directly on the official OpenAI and Anthropic developer pricing pages.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I reduce my overall LLM token expenditures?</summary>
+          <p>You can optimize costs by implementing semantic caching, shortening system prompts, truncating lengthy conversation histories, and utilizing smaller distilled models like GPT-4o-mini for routine classification tasks.</p>
+        </details>
+      </section>
+      <section class="related-section">
+        <h2>More Free Calculators</h2>
+        <div class="related-grid">
+          <a class="related-card" href="../vps-hosting-cost-comparison-calculator/"><strong>VPS Hosting Cost &amp; Performance Comparison Calculator</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../newsletter-revenue-sponsorship-calculator/"><strong>Newsletter Revenue &amp; Sponsorship Calculator | Estimate Ad Earnings &amp; Costs</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../ai-voice-tts-character-cost-calculator/"><strong>AI Voice Generator &amp; TTS Cost Calculator</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../aws-ec2-vs-digitalocean-cost-estimator/"><strong>AWS EC2 vs DigitalOcean Cloud Cost Estimator</strong><span>Open Free Tool →</span></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p><strong>Affiliate Disclosure:</strong> Some outbound links on this page (such as Railway) are affiliate or partner links. If you sign up through them, we may earn a commission at no extra cost to you. Always verify latest plans and pricing on the official vendor website.</p>
+      <p>Polaris Hub Lab · Tool version v1 · 100% browser-based calculations.</p>
+    </footer>
+  </div>
+  <script>(function() {
+  var base = "https://polaris-go.zhangshen181.workers.dev";
+  var slug = "openai-vs-claude-token-cost-calculator";
+  var ver = 1;
+  window.__polarisTrack = function(ev) {
+    if (!base) return;
+    try {
+      var url = base + '/ev?slug=' + encodeURIComponent(slug) + '&v=' + ver + '&e=' + encodeURIComponent(ev);
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url);
+      } else {
+        fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function() {});
+      }
+    } catch (_) {}
+  };
+  window.__polarisTrack('pv');
+})();</script>
+  <script>document.addEventListener('DOMContentLoaded', function() { var promptInput = document.getElementById('promptTokens'); var completionInput = document.getElementById('completionTokens'); var modelSelect = document.getElementById('modelPair'); var model1Name = document.getElementById('model1Name'); var model2Name = document.getElementById('model2Name'); var model1Cost = document.getElementById('model1Cost'); var model2Cost = document.getElementById('model2Cost'); var costDiff = document.getElementById('costDiff'); var presetBtns = document.querySelectorAll('.preset-btn'); var tracked = false; function triggerTrack() { if (!tracked && typeof window.__polarisTrack === 'function') { tracked = true; window.__polarisTrack('tool_use'); } } function calculate() { var p = parseFloat(promptInput.value) || 0; var c = parseFloat(completionInput.value) || 0; var mode = modelSelect.value; var m1RateP, m1RateC, m2RateP, m2RateC, m1Title, m2Title; if (mode === 'flagship') { m1Title = 'OpenAI GPT-4o'; m2Title = 'Claude 3.5 Sonnet'; m1RateP = 5.00 / 1000000; m1RateC = 15.00 / 1000000; m2RateP = 3.00 / 1000000; m2RateC = 15.00 / 1000000; } else { m1Title = 'GPT-4o mini'; m2Title = 'Claude 3 Haiku'; m1RateP = 0.15 / 1000000; m1RateC = 0.60 / 1000000; m2RateP = 0.25 / 1000000; m2RateC = 1.25 / 1000000; } var cost1 = (p * m1RateP) + (c * m1RateC); var cost2 = (p * m2RateP) + (c * m2RateC); model1Name.textContent = m1Title; model2Name.textContent = m2Title; model1Cost.textContent = '$' + cost1.toFixed(2); model2Cost.textContent = '$' + cost2.toFixed(2); var diff = Math.abs(cost1 - cost2); costDiff.textContent = '$' + diff.toFixed(2); } [promptInput, completionInput, modelSelect].forEach(function(el) { el.addEventListener('input', function() { triggerTrack(); calculate(); }); el.addEventListener('change', function() { triggerTrack(); calculate(); }); }); presetBtns.forEach(function(btn) { btn.addEventListener('click', function() { triggerTrack(); promptInput.value = btn.getAttribute('data-prompts'); completionInput.value = btn.getAttribute('data-completions'); calculate(); }); }); calculate(); });</script>
+</body>
+</html>
