@@ -83,6 +83,16 @@
     }
     .faq-item summary { cursor: pointer; font-weight: 600; }
     .faq-item p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+    .related-section { margin-top: 28px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .related-card {
+      display: block; text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .related-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .related-card span { font-size: 12px; color: var(--good); }
     footer {
       margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
       font-size: 12px; color: var(--muted);
@@ -126,6 +136,15 @@
           <summary>How can I optimize and lower my monthly TTS API bills?</summary>
           <p>You can reduce costs by caching frequently requested audio clips, trimming unnecessary intro/outro filler text, and selecting appropriate model tiers based on your production quality requirements.</p>
         </details>
+      </section>
+      <section class="related-section">
+        <h2>More Free Calculators</h2>
+        <div class="related-grid">
+          <a class="related-card" href="../newsletter-revenue-sponsorship-calculator/"><strong>Newsletter Revenue &amp; Sponsorship Calculator | Estimate Ad Earnings &amp; Costs</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../aws-ec2-vs-digitalocean-cost-estimator/"><strong>AWS EC2 vs DigitalOcean Cloud Cost Estimator</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../zapier-vs-make-automation-cost-calculator/"><strong>Zapier vs Make.com Task Cost Calculator | Compare Automation Pricing</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../llm-api-price-comparison/"><strong>LLM API Price Comparison &amp; ROI Calculator</strong><span>Open Free Tool →</span></a>
+        </div>
       </section>
     </main>
     <footer>
