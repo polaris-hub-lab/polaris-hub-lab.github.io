@@ -3,7 +3,7 @@
 Zero-signup, 100% client-side interactive calculators built for developers, indie hackers, automation builders, and creators to model real monthly bills before committing to a paid tier.
 
 **Live Directory:** https://polarishub.dev/  
-**Catalog Status:** 9 Live Interactive Calculators · 3 Cost Guides · Updated `2027-01-02`
+**Catalog Status:** 10 Live Interactive Calculators · 3 Cost Guides · Updated `2027-01-02`
 
 ---
 
@@ -11,8 +11,9 @@ Zero-signup, 100% client-side interactive calculators built for developers, indi
 
 | Calculator | What It Models | Benchmark Partner | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **Workflow Automation Cost Calculator: Zapier vs Make vs n8n** | Compare monthly costs for Zapier, Make, and n8n based on your actual task volume and steps per workflow. Avoid surprise subscription bills. | Make.com | [Open Calculator →](https://polarishub.dev/tools/n8n-vs-make-vs-zapier-pricing-calculator/) |
 | **OpenAI vs Claude Token Cost Calculator** | Compare monthly API expenses between OpenAI and Anthropic Claude models instantly with our interactive token cost calculator. | Railway | [Open Calculator →](https://polarishub.dev/tools/openai-vs-claude-token-cost-calculator/) |
+| **Email Marketing Platform Cost & Audience Growth Estimator** | Forecast your long-term email marketing platform costs as your subscriber list grows. Compare estimated annual expenses across top newsletter tools. | beehiiv | [Open Calculator →](https://polarishub.dev/tools/email-marketing-services-pricing-comparison/) |
+| **Workflow Automation Cost Calculator: Zapier vs Make vs n8n** | Compare monthly costs for Zapier, Make, and n8n based on your actual task volume and steps per workflow. Avoid surprise subscription bills. | Make.com | [Open Calculator →](https://polarishub.dev/tools/n8n-vs-make-vs-zapier-pricing-calculator/) |
 | **VPS Hosting Cost & Performance Comparison Calculator** | Compare monthly and yearly VPS hosting costs across major cloud providers based on your custom RAM, vCPU, and bandwidth requirements. | Railway | [Open Calculator →](https://polarishub.dev/tools/vps-hosting-cost-comparison-calculator/) |
 | **Newsletter Revenue & Sponsorship Calculator \| Estimate Ad Earnings & Costs** | Calculate your newsletter sponsorship revenue, profit margins, and ad CPM potential instantly. Compare free vs paid mailing infrastructure for your audience size. | beehiiv | [Open Calculator →](https://polarishub.dev/tools/newsletter-revenue-sponsorship-calculator/) |
 | **AI Voice Generator & TTS Cost Calculator** | Estimate your monthly AI text-to-speech character usage, token volume, and API costs across popular TTS providers with our interactive calculator. | ElevenLabs | [Open Calculator →](https://polarishub.dev/tools/ai-voice-tts-character-cost-calculator/) |
