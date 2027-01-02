@@ -7,6 +7,14 @@
   <meta name="description" content="Calculate and compare your monthly automation costs between Zapier and Make.com. Estimate savings based on your monthly task volume and workflow steps." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://polaris-hub-lab.github.io/tools/zapier-vs-make-automation-cost-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Polaris Hub Lab" />
+  <meta property="og:title" content="Zapier vs Make.com Task Cost Calculator | Compare Automation Pricing" />
+  <meta property="og:description" content="Calculate and compare your monthly automation costs between Zapier and Make.com. Estimate savings based on your monthly task volume and workflow steps." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Zapier vs Make.com Task Cost Calculator | Compare Automation Pricing" />
+  <meta name="twitter:description" content="Calculate and compare your monthly automation costs between Zapier and Make.com. Estimate savings based on your monthly task volume and workflow steps." />
+  <meta property="og:url" content="https://polaris-hub-lab.github.io/tools/zapier-vs-make-automation-cost-calculator/" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zapier vs Make.com Task Cost Calculator | Compare Automation Pricing", "description": "Calculate and compare your monthly automation costs between Zapier and Make.com. Estimate savings based on your monthly task volume and workflow steps.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
   <style>
     :root {
@@ -34,12 +42,26 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 22px; margin-bottom: 24px; box-shadow: 0 18px 40px rgba(0,0,0,0.28);
     }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .preset-caption { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 2px; }
     .preset-btn {
       background: var(--surface2); color: var(--text); border: 1px solid var(--border);
       padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .preset-btn:hover { border-color: var(--accent); }
+    .preset-btn:hover, .preset-btn.is-active { border-color: var(--accent); background: rgba(79,140,255,0.16); }
+    .panel-action-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .panel-action-note { font-size: 13px; color: var(--muted); }
+    .panel-action-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .secondary-btn {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: border-color 0.15s ease;
+    }
+    .secondary-btn:hover { border-color: var(--accent); }
     .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
     .field input, .field select, .field textarea {
@@ -69,13 +91,20 @@
       background: linear-gradient(135deg, rgba(79,140,255,0.14), rgba(45,212,191,0.08));
       border: 1px solid rgba(79,140,255,0.45); border-radius: 16px; padding: 22px; margin-bottom: 24px;
     }
+    .offer-pill {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
+      text-transform: uppercase; color: var(--good); background: rgba(45,212,191,0.12);
+      border: 1px solid rgba(45,212,191,0.35); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px;
+    }
     .offer-box h2 { margin: 0 0 10px; font-size: 1.25rem; }
     .offer-box ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+    .offer-micro { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
     .cta-btn {
       display: inline-block; background: linear-gradient(90deg, #3b82f6, #14b8a6); color: #05101f;
       font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 10px;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
+    .cta-btn.cta-btn-sm { padding: 9px 16px; font-size: 13.5px; }
     .cta-btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .faq-item {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -112,15 +141,24 @@
       <p class="sub">Stop guessing your automation spend. See exact estimated monthly costs and uncover massive savings when scaling multi-step workflows.</p>
       <section class="panel" id="tool-app" data-polaris-track="tool_use">
         <div class="preset-row" style="margin-bottom: 24px; display: flex; gap: 10px; flex-wrap: wrap;"><button type="button" class="preset-btn" data-tasks="5000" data-steps="3" style="padding: 8px 16px; background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer;">Starter (5k tasks / 3 steps)</button><button type="button" class="preset-btn" data-tasks="50000" data-steps="5" style="padding: 8px 16px; background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer;">Growth (50k tasks / 5 steps)</button><button type="button" class="preset-btn" data-tasks="250000" data-steps="8" style="padding: 8px 16px; background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer;">Scale (250k tasks / 8 steps)</button></div><div class="inputs-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px;"><div class="field"><label for="monthly-tasks" style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Monthly Executions / Triggers</label><input type="number" id="monthly-tasks" value="25000" min="100" max="10000000" step="500" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;"></div><div class="field"><label for="workflow-steps" style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Average Steps per Workflow</label><input type="number" id="workflow-steps" value="4" min="1" max="50" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;"></div><div class="field"><label for="pricing-tier" style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Estimated Plan Tier</label><select id="pricing-tier" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff;"><option value="standard">Standard / Professional</option><option value="team">Team / Enterprise</option></select></div></div><div class="results-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;"><div class="metric-card highlight" style="background: #fdf2f2; border: 1px solid #fecaca; padding: 20px; border-radius: 8px;"><div class="metric-label" style="font-size: 13px; color: #7f1d1d; font-weight: 600; margin-bottom: 8px;">Zapier Estimated Monthly Cost</div><div id="zapier-cost" class="metric-val accent" style="font-size: 28px; font-weight: bold; color: #991b1b;">$0</div></div><div class="metric-card" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 20px; border-radius: 8px;"><div class="metric-label" style="font-size: 13px; color: #14532d; font-weight: 600; margin-bottom: 8px;">Make.com Estimated Cost</div><div id="make-cost" class="metric-val good" style="font-size: 28px; font-weight: bold; color: #166534;">$0</div></div><div class="metric-card highlight" style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 20px; border-radius: 8px;"><div class="metric-label" style="font-size: 13px; color: #1e3a8a; font-weight: 600; margin-bottom: 8px;">Estimated Annual Savings</div><div id="annual-savings" class="metric-val" style="font-size: 28px; font-weight: bold; color: #1e40af;">$0</div></div></div>
+        <div class="panel-action-bar">
+          <span class="panel-action-note">Want to benchmark this workload on a real free tier?</span>
+          <div class="panel-action-btns">
+            <button type="button" class="secondary-btn" id="polaris-copy-estimate">Copy Estimate</button>
+            <a class="cta-btn cta-btn-sm" data-polaris-offer="make_automation" href="https://polaris-go.zhangshen181.workers.dev/go/zapier-vs-make-automation-cost-calculator?offer=make_automation&amp;v=1&amp;dest=https%3A%2F%2Fwww.make.com%2Fen%2Fregister%3Fpc%3Dpolarishub" target="_blank" rel="sponsored noopener noreferrer">Try Make.com Free →</a>
+          </div>
+        </div>
       </section>
       <section class="offer-box">
+        <span class="offer-pill">Partner Pick · Free Tier Available</span>
         <h2>Why Switch to Make.com for Complex Workflows?</h2>
         <ul>
           <li>Operation-based pricing counts every step precisely without penalizing multi-step modular branching.</li>
           <li>Visual scenario builder allows intuitive error handling, filters, and routers directly on canvas.</li>
           <li>Significantly lower price point per execution at scale compared to Zapier task tiers.</li>
         </ul>
-        <a class="cta-btn" data-polaris-offer="make_automation" href="https://polaris-go.zhangshen181.workers.dev/go/zapier-vs-make-automation-cost-calculator?offer=make_automation&amp;v=1&amp;dest=https%3A%2F%2Fwww.make.com%2Fen%2Fregister%3Fpc%3Dpolarishub" target="_blank" rel="sponsored noopener noreferrer">Try Make.com Free</a>
+        <a class="cta-btn" data-polaris-offer="make_automation" href="https://polaris-go.zhangshen181.workers.dev/go/zapier-vs-make-automation-cost-calculator?offer=make_automation&amp;v=1&amp;dest=https%3A%2F%2Fwww.make.com%2Fen%2Fregister%3Fpc%3Dpolarishub" target="_blank" rel="sponsored noopener noreferrer">Try Make.com Free →</a>
+        <p class="offer-micro">Verify live plans on the official Make.com website · Affiliate link disclosure below.</p>
       </section>
       <section>
         <h2>Frequently Asked Questions</h2>
@@ -140,10 +178,10 @@
       <section class="related-section">
         <h2>More Free Calculators</h2>
         <div class="related-grid">
+          <a class="related-card" href="../n8n-vs-make-vs-zapier-pricing-calculator/"><strong>Workflow Automation Cost Calculator: Zapier vs Make vs n8n</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../openai-vs-claude-token-cost-calculator/"><strong>OpenAI vs Claude Token Cost Calculator</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../vps-hosting-cost-comparison-calculator/"><strong>VPS Hosting Cost &amp; Performance Comparison Calculator</strong><span>Open Free Tool →</span></a>
           <a class="related-card" href="../newsletter-revenue-sponsorship-calculator/"><strong>Newsletter Revenue &amp; Sponsorship Calculator | Estimate Ad Earnings &amp; Costs</strong><span>Open Free Tool →</span></a>
-          <a class="related-card" href="../ai-voice-tts-character-cost-calculator/"><strong>AI Voice Generator &amp; TTS Cost Calculator</strong><span>Open Free Tool →</span></a>
-          <a class="related-card" href="../aws-ec2-vs-digitalocean-cost-estimator/"><strong>AWS EC2 vs DigitalOcean Cloud Cost Estimator</strong><span>Open Free Tool →</span></a>
-          <a class="related-card" href="../llm-api-price-comparison/"><strong>LLM API Price Comparison &amp; ROI Calculator</strong><span>Open Free Tool →</span></a>
         </div>
       </section>
     </main>
@@ -170,5 +208,115 @@
   window.__polarisTrack('pv');
 })();</script>
   <script>(function() {var hasTracked = false;function trackOnce() {if (!hasTracked && typeof window.__polarisTrack === 'function') {window.__polarisTrack('tool_use');hasTracked = true;}}function calculateCosts() {var tasksInput = document.getElementById('monthly-tasks');var stepsInput = document.getElementById('workflow-steps');var tierSelect = document.getElementById('pricing-tier');if (!tasksInput || !stepsInput || !tierSelect) return;var baseExecutions = parseFloat(tasksInput.value) || 0;var steps = parseFloat(stepsInput.value) || 1;var tier = tierSelect.value;var totalZapierTasks = baseExecutions * steps;var zapierCost = 0;if (tier === 'standard') {if (totalZapierTasks <= 750) zapierCost = 29.99;else if (totalZapierTasks <= 2000) zapierCost = 73.50;else if (totalZapierTasks <= 10000) zapierCost = 199.00;else if (totalZapierTasks <= 50000) zapierCost = 399.00;else if (totalZapierTasks <= 100000) zapierCost = 799.00;else zapierCost = 799.00 + Math.ceil((totalZapierTasks - 100000) / 1000) * 15;} else {if (totalZapierTasks <= 2000) zapierCost = 69.00;else if (totalZapierTasks <= 10000) zapierCost = 299.00;else if (totalZapierTasks <= 50000) zapierCost = 599.00;else if (totalZapierTasks <= 100000) zapierCost = 1199.00;else zapierCost = 1199.00 + Math.ceil((totalZapierTasks - 100000) / 1000) * 12;}var makeOperations = baseExecutions * steps;var makeCost = 9.00;if (tier === 'standard') {if (makeOperations <= 10000) makeCost = 9.00;else if (makeOperations <= 20000) makeCost = 16.00;else if (makeOperations <= 40000) makeCost = 29.00;else if (makeOperations <= 100000) makeCost = 59.00;else if (makeOperations <= 500000) makeCost = 239.00;else makeCost = 239.00 + Math.ceil((makeOperations - 500000) / 10000) * 5;} else {if (makeOperations <= 10000) makeCost = 29.00;else if (makeOperations <= 40000) makeCost = 49.00;else if (makeOperations <= 100000) makeCost = 99.00;else if (makeOperations <= 500000) makeCost = 329.00;else makeCost = 329.00 + Math.ceil((makeOperations - 500000) / 10000) * 4;}var monthlySavings = Math.max(0, zapierCost - makeCost);var annualSavings = monthlySavings * 12;document.getElementById('zapier-cost').textContent = '$' + zapierCost.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 2});document.getElementById('make-cost').textContent = '$' + makeCost.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 2});document.getElementById('annual-savings').textContent = '$' + annualSavings.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 2});}var inputs = document.querySelectorAll('input, select');for (var i = 0; i < inputs.length; i++) {inputs[i].addEventListener('input', function() {trackOnce();calculateCosts();});inputs[i].addEventListener('change', function() {trackOnce();calculateCosts();});}var presets = document.querySelectorAll('.preset-btn');for (var j = 0; j < presets.length; j++) {presets[j].addEventListener('click', function() {trackOnce();var t = this.getAttribute('data-tasks');var s = this.getAttribute('data-steps');document.getElementById('monthly-tasks').value = t;document.getElementById('workflow-steps').value = s;calculateCosts();});}calculateCosts();})();</script>
+  <script>(function() {
+  function initEnhancements() {
+    var app = document.getElementById('tool-app');
+    if (!app) return;
+
+    // 1. 若页面自身未内置 .preset-btn，则自动基于数值输入框生成 4 档工作量预设
+    if (!app.querySelector('.preset-btn')) {
+      var rateRe = /(cost|price|rate|cpm|cpc|pct|percent|fee|margin|per1k|per_1k|unit|ratio|discount|tax)/i;
+      var inputs = Array.prototype.slice.call(app.querySelectorAll('input[type="number"], input[type="range"]'));
+      var scalable = [];
+      inputs.forEach(function(inp) {
+        var baseVal = parseFloat(inp.value);
+        if (!isFinite(baseVal) || baseVal <= 0) return;
+        var labelEl = inp.id ? app.querySelector('label[for="' + inp.id + '"]') : null;
+        var hint = (inp.id || '') + ' ' + (inp.name || '') + ' ' + (labelEl ? labelEl.textContent : '');
+        if (rateRe.test(hint)) return;
+        scalable.push({ el: inp, base: baseVal });
+      });
+
+      if (scalable.length > 0) {
+        var row = document.createElement('div');
+        row.className = 'preset-row';
+        row.setAttribute('data-polaris-auto-presets', '1');
+        var label = document.createElement('span');
+        label.className = 'preset-caption';
+        label.textContent = 'Quick presets:';
+        row.appendChild(label);
+
+        var presets = [
+          { name: 'Starter (0.5x)', mult: 0.5 },
+          { name: 'Typical (1x)', mult: 1 },
+          { name: 'Growth (3x)', mult: 3 },
+          { name: 'Scale (10x)', mult: 10 }
+        ];
+        presets.forEach(function(preset, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-btn' + (idx === 1 ? ' is-active' : '');
+          btn.textContent = preset.name;
+          btn.addEventListener('click', function() {
+            Array.prototype.slice.call(row.querySelectorAll('.preset-btn')).forEach(function(b) {
+              b.classList.remove('is-active');
+            });
+            btn.classList.add('is-active');
+            scalable.forEach(function(item) {
+              var next = item.base * preset.mult;
+              var minV = parseFloat(item.el.min);
+              var maxV = parseFloat(item.el.max);
+              var stepV = parseFloat(item.el.step);
+              if (isFinite(minV)) next = Math.max(minV, next);
+              if (isFinite(maxV)) next = Math.min(maxV, next);
+              if (isFinite(stepV) && stepV >= 1) {
+                next = Math.max(1, Math.round(next / stepV) * stepV);
+              } else if (Number.isInteger(item.base)) {
+                next = Math.max(1, Math.round(next));
+              } else {
+                next = Math.round(next * 100) / 100;
+              }
+              item.el.value = String(next);
+              item.el.dispatchEvent(new Event('input', { bubbles: true }));
+              item.el.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            if (typeof window.__polarisTrack === 'function') {
+              window.__polarisTrack('tool_use');
+            }
+          });
+          row.appendChild(btn);
+        });
+        app.insertBefore(row, app.firstChild);
+      }
+    }
+
+    // 2. 「复制测算」一键导出结果摘要（方便发到 Slack/Notion，同时触发 tool_use）
+    var copyBtn = document.getElementById('polaris-copy-estimate');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        var lines = [document.title];
+        var cards = Array.prototype.slice.call(app.querySelectorAll('.metric-card'));
+        cards.forEach(function(card) {
+          var lbl = card.querySelector('.metric-label');
+          var val = card.querySelector('.metric-val');
+          if (lbl && val) {
+            lines.push('- ' + lbl.textContent.trim() + ': ' + val.textContent.trim());
+          }
+        });
+        lines.push('Calculator: ' + window.location.href);
+        var summary = lines.join('\n');
+        var done = function() {
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(function() { copyBtn.textContent = orig; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(done).catch(done);
+        } else {
+          done();
+        }
+        if (typeof window.__polarisTrack === 'function') {
+          window.__polarisTrack('tool_use');
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEnhancements);
+  } else {
+    initEnhancements();
+  }
+})();</script>
 </body>
 </html>

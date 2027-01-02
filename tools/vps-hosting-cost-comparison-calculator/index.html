@@ -7,6 +7,14 @@
   <meta name="description" content="Compare monthly and yearly VPS hosting costs across major cloud providers based on your custom RAM, vCPU, and bandwidth requirements." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://polaris-hub-lab.github.io/tools/vps-hosting-cost-comparison-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Polaris Hub Lab" />
+  <meta property="og:title" content="VPS Hosting Cost &amp; Performance Comparison Calculator" />
+  <meta property="og:description" content="Compare monthly and yearly VPS hosting costs across major cloud providers based on your custom RAM, vCPU, and bandwidth requirements." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="VPS Hosting Cost &amp; Performance Comparison Calculator" />
+  <meta name="twitter:description" content="Compare monthly and yearly VPS hosting costs across major cloud providers based on your custom RAM, vCPU, and bandwidth requirements." />
+  <meta property="og:url" content="https://polaris-hub-lab.github.io/tools/vps-hosting-cost-comparison-calculator/" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VPS Hosting Cost & Performance Comparison Calculator", "description": "Compare monthly and yearly VPS hosting costs across major cloud providers based on your custom RAM, vCPU, and bandwidth requirements.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
   <style>
     :root {
@@ -34,12 +42,26 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 22px; margin-bottom: 24px; box-shadow: 0 18px 40px rgba(0,0,0,0.28);
     }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .preset-caption { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 2px; }
     .preset-btn {
       background: var(--surface2); color: var(--text); border: 1px solid var(--border);
       padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .preset-btn:hover { border-color: var(--accent); }
+    .preset-btn:hover, .preset-btn.is-active { border-color: var(--accent); background: rgba(79,140,255,0.16); }
+    .panel-action-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .panel-action-note { font-size: 13px; color: var(--muted); }
+    .panel-action-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .secondary-btn {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: border-color 0.15s ease;
+    }
+    .secondary-btn:hover { border-color: var(--accent); }
     .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
     .field input, .field select, .field textarea {
@@ -69,13 +91,20 @@
       background: linear-gradient(135deg, rgba(79,140,255,0.14), rgba(45,212,191,0.08));
       border: 1px solid rgba(79,140,255,0.45); border-radius: 16px; padding: 22px; margin-bottom: 24px;
     }
+    .offer-pill {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
+      text-transform: uppercase; color: var(--good); background: rgba(45,212,191,0.12);
+      border: 1px solid rgba(45,212,191,0.35); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px;
+    }
     .offer-box h2 { margin: 0 0 10px; font-size: 1.25rem; }
     .offer-box ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+    .offer-micro { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
     .cta-btn {
       display: inline-block; background: linear-gradient(90deg, #3b82f6, #14b8a6); color: #05101f;
       font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 10px;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
+    .cta-btn.cta-btn-sm { padding: 9px 16px; font-size: 13.5px; }
     .cta-btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .faq-item {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -112,15 +141,24 @@
       <p class="sub">Stop wasting hours manually opening tabs for DigitalOcean, AWS, Linode, and Vultr. Estimate your annual cloud infrastructure budget instantly.</p>
       <section class="panel" id="tool-app" data-polaris-track="tool_use">
         <div class="inputs-grid"><div class="field"><label for="vcpu-input">Required vCPU Cores</label><input type="number" id="vcpu-input" min="1" max="32" value="2"></div><div class="field"><label for="ram-input">Required RAM (GB)</label><input type="number" id="ram-input" min="1" max="128" value="4"></div><div class="field"><label for="provider-select">Preferred Baseline Provider</label><select id="provider-select"><option value="digitalocean">DigitalOcean</option><option value="aws">AWS EC2 (t4g)</option><option value="linode">Linode / Akamai</option><option value="vultr">Vultr</option></select></div></div><div class="results-grid"><div class="metric-card highlight"><div class="metric-label">Estimated Monthly Cost</div><div class="metric-val accent" id="monthly-cost-val">$24.00</div></div><div class="metric-card"><div class="metric-label">Projected Annual Cost</div><div class="metric-val" id="annual-cost-val">$288.00</div></div><div class="metric-card"><div class="metric-label">Cost Efficiency Rating</div><div class="metric-val good" id="efficiency-val">Optimized</div></div></div>
+        <div class="panel-action-bar">
+          <span class="panel-action-note">Want to benchmark this workload on a real free tier?</span>
+          <div class="panel-action-btns">
+            <button type="button" class="secondary-btn" id="polaris-copy-estimate">Copy Estimate</button>
+            <a class="cta-btn cta-btn-sm" data-polaris-offer="digitalocean" href="https://polaris-go.zhangshen181.workers.dev/go/vps-hosting-cost-comparison-calculator?offer=digitalocean&amp;v=1&amp;dest=https%3A%2F%2Fwww.digitalocean.com%2F" target="_blank" rel="sponsored noopener noreferrer">Deploy on DigitalOcean →</a>
+          </div>
+        </div>
       </section>
       <section class="offer-box">
+        <span class="offer-pill">Partner Pick · Free Tier Available</span>
         <h2>Why Choose Predictable Cloud Infrastructure</h2>
         <ul>
           <li>Enjoy flat-rate pricing without unexpected data transfer and IOPS penalties.</li>
           <li>Deploy optimized droplets and managed databases in under 55 seconds.</li>
           <li>Scale resources easily as your indie project grows into production.</li>
         </ul>
-        <a class="cta-btn" data-polaris-offer="digitalocean" href="https://polaris-go.zhangshen181.workers.dev/go/vps-hosting-cost-comparison-calculator?offer=digitalocean&amp;v=1&amp;dest=https%3A%2F%2Fwww.digitalocean.com%2F" target="_blank" rel="sponsored noopener noreferrer">Deploy on DigitalOcean</a>
+        <a class="cta-btn" data-polaris-offer="digitalocean" href="https://polaris-go.zhangshen181.workers.dev/go/vps-hosting-cost-comparison-calculator?offer=digitalocean&amp;v=1&amp;dest=https%3A%2F%2Fwww.digitalocean.com%2F" target="_blank" rel="sponsored noopener noreferrer">Deploy on DigitalOcean →</a>
+        <p class="offer-micro">Verify live plans on the official DigitalOcean website · Affiliate link disclosure below.</p>
       </section>
       <section>
         <h2>Frequently Asked Questions</h2>
@@ -140,10 +178,10 @@
       <section class="related-section">
         <h2>More Free Calculators</h2>
         <div class="related-grid">
+          <a class="related-card" href="../n8n-vs-make-vs-zapier-pricing-calculator/"><strong>Workflow Automation Cost Calculator: Zapier vs Make vs n8n</strong><span>Open Free Tool →</span></a>
+          <a class="related-card" href="../openai-vs-claude-token-cost-calculator/"><strong>OpenAI vs Claude Token Cost Calculator</strong><span>Open Free Tool →</span></a>
           <a class="related-card" href="../newsletter-revenue-sponsorship-calculator/"><strong>Newsletter Revenue &amp; Sponsorship Calculator | Estimate Ad Earnings &amp; Costs</strong><span>Open Free Tool →</span></a>
           <a class="related-card" href="../ai-voice-tts-character-cost-calculator/"><strong>AI Voice Generator &amp; TTS Cost Calculator</strong><span>Open Free Tool →</span></a>
-          <a class="related-card" href="../aws-ec2-vs-digitalocean-cost-estimator/"><strong>AWS EC2 vs DigitalOcean Cloud Cost Estimator</strong><span>Open Free Tool →</span></a>
-          <a class="related-card" href="../zapier-vs-make-automation-cost-calculator/"><strong>Zapier vs Make.com Task Cost Calculator | Compare Automation Pricing</strong><span>Open Free Tool →</span></a>
         </div>
       </section>
     </main>
@@ -170,5 +208,115 @@
   window.__polarisTrack('pv');
 })();</script>
   <script>(function() { var vcpuInput = document.getElementById('vcpu-input'); var ramInput = document.getElementById('ram-input'); var providerSelect = document.getElementById('provider-select'); var monthlyVal = document.getElementById('monthly-cost-val'); var annualVal = document.getElementById('annual-cost-val'); var efficiencyVal = document.getElementById('efficiency-val'); var hasTracked = false; function calculate() { var vcpu = parseInt(vcpuInput.value) || 1; var ram = parseInt(ramInput.value) || 1; var provider = providerSelect.value; var baseRateMonthly = (vcpu * 6) + (ram * 3); if (provider === 'aws') { baseRateMonthly *= 1.15; } else if (provider === 'vultr') { baseRateMonthly *= 0.95; } var monthly = Math.round(baseRateMonthly * 100) / 100; var annual = Math.round(monthly * 12 * 100) / 100; monthlyVal.textContent = '$' + monthly.toFixed(2); annualVal.textContent = '$' + annual.toFixed(2); if (monthly < 20) { efficiencyVal.textContent = 'High Value'; } else if (monthly < 60) { efficiencyVal.textContent = 'Balanced'; } else { efficiencyVal.textContent = 'Enterprise Tier'; } } function triggerTrack() { if (!hasTracked && typeof window.__polarisTrack === 'function') { window.__polarisTrack('tool_use'); hasTracked = true; } } if (vcpuInput && ramInput && providerSelect) { vcpuInput.addEventListener('input', function() { triggerTrack(); calculate(); }); ramInput.addEventListener('input', function() { triggerTrack(); calculate(); }); providerSelect.addEventListener('change', function() { triggerTrack(); calculate(); }); calculate(); } })();</script>
+  <script>(function() {
+  function initEnhancements() {
+    var app = document.getElementById('tool-app');
+    if (!app) return;
+
+    // 1. 若页面自身未内置 .preset-btn，则自动基于数值输入框生成 4 档工作量预设
+    if (!app.querySelector('.preset-btn')) {
+      var rateRe = /(cost|price|rate|cpm|cpc|pct|percent|fee|margin|per1k|per_1k|unit|ratio|discount|tax)/i;
+      var inputs = Array.prototype.slice.call(app.querySelectorAll('input[type="number"], input[type="range"]'));
+      var scalable = [];
+      inputs.forEach(function(inp) {
+        var baseVal = parseFloat(inp.value);
+        if (!isFinite(baseVal) || baseVal <= 0) return;
+        var labelEl = inp.id ? app.querySelector('label[for="' + inp.id + '"]') : null;
+        var hint = (inp.id || '') + ' ' + (inp.name || '') + ' ' + (labelEl ? labelEl.textContent : '');
+        if (rateRe.test(hint)) return;
+        scalable.push({ el: inp, base: baseVal });
+      });
+
+      if (scalable.length > 0) {
+        var row = document.createElement('div');
+        row.className = 'preset-row';
+        row.setAttribute('data-polaris-auto-presets', '1');
+        var label = document.createElement('span');
+        label.className = 'preset-caption';
+        label.textContent = 'Quick presets:';
+        row.appendChild(label);
+
+        var presets = [
+          { name: 'Starter (0.5x)', mult: 0.5 },
+          { name: 'Typical (1x)', mult: 1 },
+          { name: 'Growth (3x)', mult: 3 },
+          { name: 'Scale (10x)', mult: 10 }
+        ];
+        presets.forEach(function(preset, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-btn' + (idx === 1 ? ' is-active' : '');
+          btn.textContent = preset.name;
+          btn.addEventListener('click', function() {
+            Array.prototype.slice.call(row.querySelectorAll('.preset-btn')).forEach(function(b) {
+              b.classList.remove('is-active');
+            });
+            btn.classList.add('is-active');
+            scalable.forEach(function(item) {
+              var next = item.base * preset.mult;
+              var minV = parseFloat(item.el.min);
+              var maxV = parseFloat(item.el.max);
+              var stepV = parseFloat(item.el.step);
+              if (isFinite(minV)) next = Math.max(minV, next);
+              if (isFinite(maxV)) next = Math.min(maxV, next);
+              if (isFinite(stepV) && stepV >= 1) {
+                next = Math.max(1, Math.round(next / stepV) * stepV);
+              } else if (Number.isInteger(item.base)) {
+                next = Math.max(1, Math.round(next));
+              } else {
+                next = Math.round(next * 100) / 100;
+              }
+              item.el.value = String(next);
+              item.el.dispatchEvent(new Event('input', { bubbles: true }));
+              item.el.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            if (typeof window.__polarisTrack === 'function') {
+              window.__polarisTrack('tool_use');
+            }
+          });
+          row.appendChild(btn);
+        });
+        app.insertBefore(row, app.firstChild);
+      }
+    }
+
+    // 2. 「复制测算」一键导出结果摘要（方便发到 Slack/Notion，同时触发 tool_use）
+    var copyBtn = document.getElementById('polaris-copy-estimate');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        var lines = [document.title];
+        var cards = Array.prototype.slice.call(app.querySelectorAll('.metric-card'));
+        cards.forEach(function(card) {
+          var lbl = card.querySelector('.metric-label');
+          var val = card.querySelector('.metric-val');
+          if (lbl && val) {
+            lines.push('- ' + lbl.textContent.trim() + ': ' + val.textContent.trim());
+          }
+        });
+        lines.push('Calculator: ' + window.location.href);
+        var summary = lines.join('\n');
+        var done = function() {
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(function() { copyBtn.textContent = orig; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(done).catch(done);
+        } else {
+          done();
+        }
+        if (typeof window.__polarisTrack === 'function') {
+          window.__polarisTrack('tool_use');
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEnhancements);
+  } else {
+    initEnhancements();
+  }
+})();</script>
 </body>
 </html>
