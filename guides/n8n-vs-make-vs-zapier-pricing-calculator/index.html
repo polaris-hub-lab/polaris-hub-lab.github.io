@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workflow Automation Cost Calculator: Zapier vs Make vs n8n | Polaris Hub Lab</title>
+  <meta name="description" content="If you have ever built an integration pipeline, you know the pain of watching your automation bill..." />
+  <meta name="polaris-guide-title" content="Workflow Automation Cost Calculator: Zapier vs Make vs n8n" />
+  <meta name="polaris-guide-date" content="2027-01-02" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://polaris-hub-lab.github.io/guides/n8n-vs-make-vs-zapier-pricing-calculator/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Polaris Hub Lab" />
+  <meta property="og:title" content="Workflow Automation Cost Calculator: Zapier vs Make vs n8n" />
+  <meta property="og:description" content="If you have ever built an integration pipeline, you know the pain of watching your automation bill..." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Workflow Automation Cost Calculator: Zapier vs Make vs n8n" />
+  <meta name="twitter:description" content="If you have ever built an integration pipeline, you know the pain of watching your automation bill..." />
+  <meta property="og:url" content="https://polaris-hub-lab.github.io/guides/n8n-vs-make-vs-zapier-pricing-calculator/" />
+  <meta property="og:image" content="https://polaris-hub-lab.github.io/assets/covers/n8n-vs-make-vs-zapier-pricing-calculator.png" />
+  <meta name="twitter:image" content="https://polaris-hub-lab.github.io/assets/covers/n8n-vs-make-vs-zapier-pricing-calculator.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Workflow Automation Cost Calculator: Zapier vs Make vs n8n", "description": "If you have ever built an integration pipeline, you know the pain of watching your automation bill...", "datePublished": "2027-01-02", "author": {"@type": "Organization", "name": "Polaris Hub Lab"}, "image": "https://polaris-hub-lab.github.io/assets/covers/n8n-vs-make-vs-zapier-pricing-calculator.png", "mainEntityOfPage": "https://polaris-hub-lab.github.io/guides/n8n-vs-make-vs-zapier-pricing-calculator/"}</script>
+  <style>
+    :root {
+      --bg:#0b1020; --surface:#131b2e; --surface2:#1b2640; --border:#263554;
+      --text:#edf2ff; --muted:#9aa8c7; --accent:#4f8cff; --good:#2dd4bf;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+      background:radial-gradient(circle at top,#172342 0%,var(--bg) 55%);
+      color:var(--text); line-height:1.72;
+    }
+    .wrap { max-width:820px; margin:0 auto; padding:24px 18px 64px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; gap:12px; }
+    .brand { color:var(--text); text-decoration:none; font-weight:700; }
+    .nav-links { display:flex; gap:16px; }
+    .nav-link { color:var(--muted); text-decoration:none; font-size:14px; }
+    .nav-link:hover { color:var(--text); }
+    .badge {
+      display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600;
+      background:rgba(45,212,191,0.14); color:var(--good); border:1px solid rgba(45,212,191,0.35);
+    }
+    h1 { font-size:clamp(1.7rem,4vw,2.35rem); line-height:1.22; margin:14px 0 10px; }
+    .meta-line { font-size:13px; color:var(--muted); margin:0 0 20px; }
+    .guide-cover {
+      width:100%; height:auto; border-radius:14px; border:1px solid var(--border);
+      margin:0 0 22px; display:block;
+    }
+    .calc-banner {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;
+      background:linear-gradient(135deg,rgba(79,140,255,0.16),rgba(45,212,191,0.1));
+      border:1px solid rgba(79,140,255,0.45); border-radius:14px; padding:18px 20px; margin:22px 0;
+    }
+    .calc-banner strong { display:block; font-size:15px; margin-bottom:2px; }
+    .calc-banner span { font-size:13px; color:var(--muted); }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .cta-btn {
+      display:inline-block; background:linear-gradient(90deg,#3b82f6,#14b8a6); color:#05101f;
+      font-weight:700; text-decoration:none; padding:10px 18px; border-radius:10px; font-size:14px;
+    }
+    .secondary-btn {
+      display:inline-block; background:var(--surface2); color:var(--text); border:1px solid var(--border);
+      font-weight:600; text-decoration:none; padding:10px 16px; border-radius:10px; font-size:14px;
+    }
+    article {
+      background:var(--surface); border:1px solid var(--border); border-radius:16px;
+      padding:26px 24px; margin:20px 0;
+    }
+    article h2 { font-size:1.35rem; margin:26px 0 10px; color:#fff; }
+    article h3 { font-size:1.12rem; margin:20px 0 8px; color:#dbeafe; }
+    article p { margin:0 0 14px; color:#d8e1f5; }
+    article a { color:#7db1ff; }
+    article ul, article ol { margin:0 0 16px; padding-left:22px; color:#d8e1f5; }
+    article li { margin-bottom:6px; }
+    article code {
+      background:var(--bg); border:1px solid var(--border); border-radius:6px;
+      padding:1px 6px; font-size:0.9em; color:var(--good);
+    }
+    article pre {
+      background:var(--bg); border:1px solid var(--border); border-radius:10px;
+      padding:14px; overflow-x:auto; margin:14px 0;
+    }
+    article pre code { border:none; padding:0; color:#e2e8f0; }
+    article blockquote {
+      margin:16px 0; padding:10px 16px; border-left:3px solid var(--accent);
+      background:rgba(79,140,255,0.08); border-radius:0 10px 10px 0;
+    }
+    article hr { border:none; border-top:1px solid var(--border); margin:24px 0; }
+    .table-wrap { overflow-x:auto; margin:16px 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:var(--surface2); color:#fff; font-weight:600; }
+    td { color:#d8e1f5; }
+    footer {
+      margin-top:36px; padding-top:16px; border-top:1px solid var(--border);
+      font-size:12px; color:var(--muted);
+    }
+  </style>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;e1ec9e1f7489436b8d635403aba43a89&quot;}"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../../">Polaris Hub Lab</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../../tools/n8n-vs-make-vs-zapier-pricing-calculator/">Open Calculator</a>
+        <a class="nav-link" href="../../">← All Free Tools</a>
+      </div>
+    </header>
+    <main>
+      <span class="badge">Cost Breakdown Guide</span>
+      <h1>Workflow Automation Cost Calculator: Zapier vs Make vs n8n</h1>
+      <p class="meta-line">Published 2027-01-02 · Polaris Hub Lab · 100% browser-based interactive modeling</p>
+      <img class="guide-cover" src="../../assets/covers/n8n-vs-make-vs-zapier-pricing-calculator.png" alt="Workflow Automation Cost Calculator: Zapier vs Make vs n8n" width="1000" height="420" loading="eager" />
+      <div class="calc-banner">
+        <div>
+          <strong>Model Your Exact Numbers in 10 Seconds</strong>
+          <span>Zero signup · Editable assumptions · Instant monthly &amp; annual projection</span>
+        </div>
+        <div class="btn-row">
+          <a class="cta-btn" href="../../tools/n8n-vs-make-vs-zapier-pricing-calculator/">Launch Interactive Calculator →</a>
+          <a class="secondary-btn" href="https://polaris-go.zhangshen181.workers.dev/go/n8n-vs-make-vs-zapier-pricing-calculator?offer=make_automation&amp;v=1&amp;dest=https%3A%2F%2Fwww.make.com%2Fen%2Fregister%3Fpc%3Dpolarishub" target="_blank" rel="sponsored noopener noreferrer">Try Make.com Free Tier</a>
+        </div>
+      </div>
+      <article>
+<p>If you have ever built an integration pipeline, you know the pain of watching your automation bill double overnight because you crossed an arbitrary execution tier. Choosing between Zapier, Make, and n8n usually starts as a simple feature comparison, but it quickly turns into a frustrating spreadsheet exercise. To save you the headache, I built the Workflow Automation Cost Calculator: Zapier vs Make vs n8n to model your exact pipeline math before you enter a credit card.</p>
+<h2>The Hidden Cost Multipliers</h2>
+<p>Vendor pricing pages look simple, but they hide mechanics that heavily inflate your invoice:</p>
+<ol>
+<li><strong>Multi-Step Task Multiplication:</strong> Zapier bills per step. If a single incoming webhook triggers a 5-step workflow for 10,000 users, you are burning 50,000 tasks, not 10,000.</li>
+<li><strong>Retry and Regeneration Overhead:</strong> Failed API calls trigger auto-retries. On strict task-quota plans, a flaky third-party service can exhaust your monthly allotment in hours.</li>
+</ol>
+<h2>Pricing Breakdown: Low, Medium, and High Volume</h2>
+<p>Here is how realistic workloads map across the three platforms:</p>
+<div class="table-wrap"><table><thead><tr><th>Monthly Volume</th><th>Steps / Workflow</th><th>Zapier (Est.)</th><th>Make (Est.)</th><th>n8n (Self-Hosted)</th></tr></thead><tbody><tr><td>5,000 tasks</td><td>3 steps</td><td>$29.99 (Starter)</td><td>$9.00 (Core)</td><td>$5 (VPS)</td></tr><tr><td>50,000 tasks</td><td>5 steps</td><td>$199.00 (Team)</td><td>$34.00 (Pro)</td><td>$10 (VPS)</td></tr><tr><td>500,000 tasks</td><td>8 steps</td><td>$900+ (Custom)</td><td>$299.00 (Custom)</td><td>$20 (VPS)</td></tr></tbody></table></div>
+<p>If you want to plug in your exact numbers without handing over your email, try the zero-signup, client-side <a href="https://polaris-hub-lab.github.io/tools/n8n-vs-make-vs-zapier-pricing-calculator/" target="_blank" rel="noopener noreferrer">Workflow Automation Cost Calculator</a>.</p>
+<h2>3 Actionable Tips to Slash Your Bill</h2>
+<ul>
+<li><strong>Filter early:</strong> Put webhook filters or conditional routers at the very beginning of your workflows so discarded events cost zero downstream tasks.</li>
+<li><strong>Batch operations:</strong> Instead of looping through 50 individual database updates, use bulk API endpoints to process arrays in a single task.</li>
+<li><strong>Consider self-hosting:</strong> If your task volume scales past 100k actions a month, moving to n8n on a standard VPS instantly caps your software costs to server maintenance.</li>
+</ul>
+<p>If you scale out your infrastructure further, you might also find the <a href="https://polaris-hub-lab.github.io/tools/vps-hosting-cost-comparison-calculator/" target="_blank" rel="noopener noreferrer">VPS Hosting Cost &amp; Performance Comparison Calculator</a> and the <a href="https://polaris-hub-lab.github.io/tools/openai-vs-claude-token-cost-calculator/" target="_blank" rel="noopener noreferrer">OpenAI vs Claude Token Cost Calculator</a> useful for tracking your downstream AI API expenses.</p>
+<p>*Disclosure: The calculator page includes a partner/affiliate link to Make.com at no extra cost to you. Always verify final pricing directly on official vendor pages before committing.*</p>
+      </article>
+      <div class="calc-banner">
+        <div>
+          <strong>Ready to Run Your Own Scenario?</strong>
+          <span>Compare tiers interactively or test Make.com directly on their free plan.</span>
+        </div>
+        <div class="btn-row">
+          <a class="cta-btn" href="../../tools/n8n-vs-make-vs-zapier-pricing-calculator/">Open Calculator →</a>
+          <a class="secondary-btn" href="https://polaris-go.zhangshen181.workers.dev/go/n8n-vs-make-vs-zapier-pricing-calculator?offer=make_automation&amp;v=1&amp;dest=https%3A%2F%2Fwww.make.com%2Fen%2Fregister%3Fpc%3Dpolarishub" target="_blank" rel="sponsored noopener noreferrer">Try Make.com Free Tier</a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p><strong>Affiliate Disclosure:</strong> Some outbound partner links (such as Make.com) are affiliate links that may earn a commission at no extra cost to you. Always verify latest official vendor pricing.</p>
+      <p>Polaris Hub Lab · <a href="../../" style="color:#8ab4ff;">Browse all free calculators</a></p>
+    </footer>
+  </div>
+</body>
+</html>

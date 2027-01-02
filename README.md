@@ -3,7 +3,7 @@
 Zero-signup, 100% client-side interactive calculators built for developers, indie hackers, automation builders, and creators to model real monthly bills before committing to a paid tier.
 
 **Live Directory:** https://polaris-hub-lab.github.io/  
-**Catalog Status:** 9 Live Interactive Calculators · Updated `2027-01-02`
+**Catalog Status:** 9 Live Interactive Calculators · 3 Cost Guides · Updated `2027-01-02`
 
 ---
 
@@ -20,6 +20,14 @@ Zero-signup, 100% client-side interactive calculators built for developers, indi
 | **Zapier vs Make.com Task Cost Calculator \| Compare Automation Pricing** | Calculate and compare your monthly automation costs between Zapier and Make.com. Estimate savings based on your monthly task volume and workflow steps. | Make.com | [Open Calculator →](https://polaris-hub-lab.github.io/tools/zapier-vs-make-automation-cost-calculator/) |
 | **LLM API Price Comparison & ROI Calculator** | Compare LLM API costs instantly with our interactive calculator. Estimate monthly token expenses across models and calculate savings before building your AI app. | Railway | [Open Calculator →](https://polaris-hub-lab.github.io/tools/llm-api-price-comparison/) |
 | **Llm Api Cost Comparison Cost & ROI Calculator — Free Online Estimator** | Instant free browser calculator for llm api cost comparison. Estimate monthly and annual costs, compare alternatives, and avoid overpaying. | Railway | [Open Calculator →](https://polaris-hub-lab.github.io/tools/llm-api-cost-comparison/) |
+
+---
+
+## In-Depth Cost Breakdown Guides
+
+- **[Workflow Automation Cost Calculator: Zapier vs Make vs n8n](https://polaris-hub-lab.github.io/guides/n8n-vs-make-vs-zapier-pricing-calculator/)** — If you have ever built an integration pipeline, you know the pain of watching your automation bill...
+- **[How Much Does ElevenLabs Actually Cost per 10-Minute YouTube Video? (Real Character Math + Free Calculator)](https://polaris-hub-lab.github.io/guides/ai-voice-tts-character-cost-calculator/)** — If you run a faceless YouTube channel, a weekly tech explainer, or a scripted podcast, the trickiest...
+- **[Why Multi-Step Zapier Workflows Quietly Blow Up Your Bill (And a Free Browser Calculator to Model Zapier vs Make)](https://polaris-hub-lab.github.io/guides/zapier-vs-make-automation-cost-calculator/)** — If you have ever built a "simple" automation in Zapier that started at 500 runs per month and somehow...
 
 ---
 

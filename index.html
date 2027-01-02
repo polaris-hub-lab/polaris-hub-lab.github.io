@@ -20,6 +20,7 @@
     .card h2 { font-size:1.1rem; margin:0 0 8px; line-height:1.3; }
     .card p { font-size:13.5px; color:var(--muted); margin:0 0 14px; flex:1; }
     .go { font-size:13px; color:var(--good); font-weight:600; }
+    .section-heading { font-size:1.35rem; margin:40px 0 16px; }
     footer { margin-top:48px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:16px; }
   </style>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;e1ec9e1f7489436b8d635403aba43a89&quot;}"></script>
@@ -85,6 +86,27 @@
         <span class="go">Launch Calculator →</span>
       </a>
     </section>
+    <h2 class="section-heading">In-Depth Cost Breakdown Guides</h2>
+    <section class="grid" id="guide-grid">
+      <a class="card" href="./guides/n8n-vs-make-vs-zapier-pricing-calculator/" data-kw="workflow automation cost calculator: zapier vs make vs n8n n8n-vs-make-vs-zapier-pricing-calculator">
+        <span class="pill">Cost Guide · 2027-01-02</span>
+        <h2>Workflow Automation Cost Calculator: Zapier vs Make vs n8n</h2>
+        <p>If you have ever built an integration pipeline, you know the pain of watching your automation bill...</p>
+        <span class="go">Read Breakdown →</span>
+      </a>
+      <a class="card" href="./guides/ai-voice-tts-character-cost-calculator/" data-kw="how much does elevenlabs actually cost per 10-minute youtube video? (real character math + free calculator) ai-voice-tts-character-cost-calculator">
+        <span class="pill">Cost Guide · 2027-01-02</span>
+        <h2>How Much Does ElevenLabs Actually Cost per 10-Minute YouTube Video? (Real Character Math + Free Calculator)</h2>
+        <p>If you run a faceless YouTube channel, a weekly tech explainer, or a scripted podcast, the trickiest...</p>
+        <span class="go">Read Breakdown →</span>
+      </a>
+      <a class="card" href="./guides/zapier-vs-make-automation-cost-calculator/" data-kw="why multi-step zapier workflows quietly blow up your bill (and a free browser calculator to model zapier vs make) zapier-vs-make-automation-cost-calculator">
+        <span class="pill">Cost Guide · 2027-01-01</span>
+        <h2>Why Multi-Step Zapier Workflows Quietly Blow Up Your Bill (And a Free Browser Calculator to Model Zapier vs Make)</h2>
+        <p>If you have ever built a &quot;simple&quot; automation in Zapier that started at 500 runs per month and somehow...</p>
+        <span class="go">Read Breakdown →</span>
+      </a>
+    </section>
     <footer>
       <p>Affiliate Disclosure: Some recommended vendor links on tool pages are partner links that may earn a commission at no extra cost to you.</p>
     </footer>
@@ -92,7 +114,7 @@
   <script>
     (function() {
       var inp = document.getElementById('tool-search');
-      var cards = Array.prototype.slice.call(document.querySelectorAll('#tool-grid .card'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#tool-grid .card, #guide-grid .card'));
       inp.addEventListener('input', function() {
         var q = (inp.value || '').trim().toLowerCase();
         cards.forEach(function(c) {
