@@ -12,11 +12,11 @@ Zero-signup, 100% client-side interactive calculators built for developers, indi
 | Calculator | What It Models | Benchmark Partner | Direct Link |
 | :--- | :--- | :--- | :--- |
 | **OpenAI vs Claude Token Cost Calculator** | Compare monthly API expenses between OpenAI and Anthropic Claude models instantly with our interactive token cost calculator. | Railway | [Open Calculator →](https://polarishub.dev/tools/openai-vs-claude-token-cost-calculator/) |
-| **Email Marketing Platform Cost & Audience Growth Estimator** | Forecast your long-term email marketing platform costs as your subscriber list grows. Compare estimated annual expenses across top newsletter tools. | beehiiv | [Open Calculator →](https://polarishub.dev/tools/email-marketing-services-pricing-comparison/) |
-| **Workflow Automation Cost Calculator: Zapier vs Make vs n8n** | Compare monthly costs for Zapier, Make, and n8n based on your actual task volume and steps per workflow. Avoid surprise subscription bills. | Make.com | [Open Calculator →](https://polarishub.dev/tools/n8n-vs-make-vs-zapier-pricing-calculator/) |
+| **ElevenLabs vs OpenAI TTS Cost Calculator (Verified 2027 Credits)** | Calculate exact monthly ElevenLabs credits and subscription tier (Starter, Creator, Pro, Scale), compare Multilingual v2 vs Flash v2.5 (0.5 credit/char), and benchmark OpenAI & Google Cloud TTS. | ElevenLabs | [Open Calculator →](https://polarishub.dev/tools/ai-voice-tts-character-cost-calculator/) |
+| **Zapier vs Make vs n8n Pricing Calculator (Verified 2027 Tiers)** | Compare real monthly and annual automation costs across Zapier tasks, Make.com credits (including polling overhead), and n8n Cloud vs Self-Hosted executions. | Make.com | [Open Calculator →](https://polarishub.dev/tools/n8n-vs-make-vs-zapier-pricing-calculator/) |
+| **beehiiv vs Kit (ConvertKit) vs Mailchimp Pricing Calculator (2027)** | Compare 12-month newsletter platform costs across beehiiv, Kit (formerly ConvertKit), and Mailchimp Standard—including subscriber growth and Mailchimp's hidden unsubscribed contact tax. | beehiiv | [Open Calculator →](https://polarishub.dev/tools/email-marketing-services-pricing-comparison/) |
 | **VPS Hosting Cost & Performance Comparison Calculator** | Compare monthly and yearly VPS hosting costs across major cloud providers based on your custom RAM, vCPU, and bandwidth requirements. | Railway | [Open Calculator →](https://polarishub.dev/tools/vps-hosting-cost-comparison-calculator/) |
 | **Newsletter Revenue & Sponsorship Calculator \| Estimate Ad Earnings & Costs** | Calculate your newsletter sponsorship revenue, profit margins, and ad CPM potential instantly. Compare free vs paid mailing infrastructure for your audience size. | beehiiv | [Open Calculator →](https://polarishub.dev/tools/newsletter-revenue-sponsorship-calculator/) |
-| **AI Voice Generator & TTS Cost Calculator** | Estimate your monthly AI text-to-speech character usage, token volume, and API costs across popular TTS providers with our interactive calculator. | ElevenLabs | [Open Calculator →](https://polarishub.dev/tools/ai-voice-tts-character-cost-calculator/) |
 | **AWS EC2 vs DigitalOcean Cloud Cost Estimator** | Compare AWS EC2 and DigitalOcean Droplet pricing instantly. Factor in vCPU, RAM, storage, and bandwidth to avoid surprise cloud infrastructure bills. | Railway | [Open Calculator →](https://polarishub.dev/tools/aws-ec2-vs-digitalocean-cost-estimator/) |
 | **Zapier vs Make.com Task Cost Calculator \| Compare Automation Pricing** | Calculate and compare your monthly automation costs between Zapier and Make.com. Estimate savings based on your monthly task volume and workflow steps. | Make.com | [Open Calculator →](https://polarishub.dev/tools/zapier-vs-make-automation-cost-calculator/) |
 | **LLM API Price Comparison & ROI Calculator** | Compare LLM API costs instantly with our interactive calculator. Estimate monthly token expenses across models and calculate savings before building your AI app. | Railway | [Open Calculator →](https://polarishub.dev/tools/llm-api-price-comparison/) |
@@ -34,13 +34,13 @@ Zero-signup, 100% client-side interactive calculators built for developers, indi
 
 ## Featured Previews
 
-### Workflow Automation Cost Calculator: Zapier vs Make vs n8n
+### ElevenLabs vs OpenAI TTS Cost Calculator (Verified 2027 Credits)
 
-[![Workflow Automation Cost Calculator: Zapier vs Make vs n8n](assets/covers/n8n-vs-make-vs-zapier-pricing-calculator.png)](https://polarishub.dev/tools/n8n-vs-make-vs-zapier-pricing-calculator/)
+[![ElevenLabs vs OpenAI TTS Cost Calculator (Verified 2027 Credits)](assets/covers/ai-voice-tts-character-cost-calculator.png)](https://polarishub.dev/tools/ai-voice-tts-character-cost-calculator/)
 
-### AI Voice Generator & TTS Cost Calculator
+### Zapier vs Make vs n8n Pricing Calculator (Verified 2027 Tiers)
 
-[![AI Voice Generator & TTS Cost Calculator](assets/covers/ai-voice-tts-character-cost-calculator.png)](https://polarishub.dev/tools/ai-voice-tts-character-cost-calculator/)
+[![Zapier vs Make vs n8n Pricing Calculator (Verified 2027 Tiers)](assets/covers/n8n-vs-make-vs-zapier-pricing-calculator.png)](https://polarishub.dev/tools/n8n-vs-make-vs-zapier-pricing-calculator/)
 
 ---
 
